@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a27">
+  <title>ChannelPilot — редакторский помощник</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="ChannelPilot, главная" data-view-link="overview">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>channelpilot</strong><small>EDITORIAL INTELLIGENCE</small></span>
+      </a>
+      <div class="channel-block">
+        <label class="eyebrow" for="channel-select">РАБОЧИЙ КАНАЛ</label>
+        <div class="channel-select-wrap">
+          <span class="channel-avatar" id="channel-avatar">C</span>
+          <select id="channel-select" aria-label="Выбрать канал"><option value="">Нет каналов</option></select>
+          <span class="select-caret">⌄</span>
+        </div>
+        <button class="text-button add-channel" id="add-channel-button" type="button"><span>＋</span> Добавить канал</button>
+      </div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span><span>Обзор</span></button>
+        <button class="nav-item" data-view="studio"><span class="nav-icon">✳</span><span>Черновик</span><span class="nav-pill">AI</span></button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span><span>История постов</span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Настройки</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><span class="local-dot"></span><div><strong>Локальный режим</strong><small>Данные остаются на этом устройстве</small></div></div>
+        <div class="sidebar-foot"><span class="mini-mark">CP</span><span>Prototype 0.1</span><span class="status-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span><strong>channelpilot</strong></div>
+        <div class="breadcrumb"><span>Channel workspace</span><span class="crumb-slash">/</span><strong id="topbar-section">Обзор</strong></div>
+        <div class="topbar-actions">
+          <span class="local-label"><span class="local-dot"></span>Локальный прототип</span>
+          <button class="icon-button" id="help-button" title="Ограничения прототипа" aria-label="Ограничения прототипа">?</button>
+          <button class="avatar-button" id="user-avatar" aria-label="Локальный пользователь">А</button>
+        </div>
+      </header>
+
+      <section id="empty-state" class="empty-state hidden">
+        <div class="empty-visual"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="empty-logo">✳</div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div></div>
+        <div class="eyebrow accent-eyebrow">ВАШ РЕДАКТОРСКИЙ ЦЕНТР</div>
+        <h1>Начните с канала</h1>
+        <p>Добавьте рабочий канал, загрузите историю публикаций и проверьте первый черновик. Данные хранятся локально.</p>
+        <button class="button button-primary" id="empty-create-channel"><span>＋</span> Создать канал</button>
+        <div class="empty-note"><span>01</span> Создайте профиль <i></i><span>02</span> Импортируйте историю <i></i><span>03</span> Оцените черновик</div>
+      </section>
+
+      <div id="workspace" class="workspace">
+        <section class="view active" id="view-overview" data-view-panel="overview">
+          <div class="page-heading overview-heading">
+            <div><div class="eyebrow">ВАШ РЕДАКТОРСКИЙ ЦЕНТР <span class="eyebrow-line"></span></div><h1>Добрый день<span class="heading-period">.</span></h1><p class="subheading">Подготовьте следующий пост с учетом истории и привычек аудитории.</p></div>
+            <div class="heading-meta"><span class="date-icon">◷</span><span id="today-label">Локальная рабочая сессия</span></div>
+          </div>
+          <div class="overview-grid">
+            <div class="overview-main">
+              <div class="metrics-grid">
+                <article class="metric-card metric-primary"><div class="metric-top"><span>ПУБЛИКАЦИИ В ИСТОРИИ</span><span class="metric-icon">▤</span></div><div class="metric-value" id="metric-posts">—</div><div class="metric-foot"><span class="tiny-dot green"></span><span id="metric-posts-note">Загрузите историю канала</span></div></article>
+                <article class="metric-card"><div class="metric-top"><span>БАЗОВЫЙ ОХВАТ</span><span class="metric-icon purple">◉</span></div><div class="metric-value" id="metric-baseline">—</div><div class="metric-foot"><span id="metric-baseline-note">Нужны сопоставимые метрики</span></div></article>
+                <article class="metric-card"><div class="metric-top"><span>ОКНО НАБЛЮДЕНИЯ</span><span class="metric-icon amber">◷</span></div><div class="metric-value" id="metric-window">—</div><div class="metric-foot"><span id="metric-window-note">Задайте в настройках канала</span></div></article>
+              </div>
+              <article class="panel trend-panel">
+                <div class="panel-heading"><div><div class="eyebrow">ИСТОРИЧЕСКИЙ КОНТЕКСТ</div><h2>Как меняется охват</h2></div><span class="panel-tag" id="trend-tag">нет данных</span></div>
+                <div id="trend-chart" class="trend-chart empty-chart"><span>Импортируйте публикации с просмотрами и единым окном измерения.</span></div>
+                <div class="chart-legend"><span><i class="legend-dot"></i>Просмотры по доступным публикациям</span><span id="trend-window-legend">Окно не задано</span></div>
+              </article>
+            </div>
+            <aside class="overview-side">
+              <article class="start-card"><div class="start-orbit"><span>✳</span></div><div class="eyebrow">СТУДИЯ ЧЕРНОВИКА</div><h2>Идея готова к проверке?</h2><p>Сопоставьте текст с историей канала, получите практические подсказки и предварительный прогноз.</p><button class="button button-light" data-view-link="studio">Разобрать черновик <span>↗</span></button><div class="start-card-foot"><span class="sparkle">✦</span> Текст + визуал + контекст канала</div></article>
+              <article class="panel channel-summary"><div class="panel-heading compact"><div><div class="eyebrow">ПРОФИЛЬ КАНАЛА</div><h2 id="summary-channel-name">Канал не выбран</h2></div><button class="subtle-link" data-view-link="settings">Настроить <span>↗</span></button></div><div class="summary-row"><span>Аудитория</span><strong id="summary-audience">Не указана</strong></div><div class="summary-row"><span>Стиль редакции</span><strong id="summary-style">Не задан</strong></div><div class="summary-row"><span>Оценки подсказок</span><strong id="summary-feedback">Пока нет</strong></div><div class="summary-quality"><span class="quality-ring">✓</span><div><strong id="summary-quality-title">Добавьте контекст</strong><small id="summary-quality-copy">Чем полнее история, тем точнее персональный срез.</small></div></div></article>
+            </aside>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow">РАБОЧИЙ ЖУРНАЛ</div><h2>Последние разборы</h2></div><button class="subtle-link" data-view-link="studio">Новый разбор <span>↗</span></button></div>
+          <div id="recent-analyses" class="recent-list"><div class="empty-inline">Ваши разборы появятся здесь.</div></div>
+        </section>
+
+        <section class="view" id="view-studio" data-view-panel="studio">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">ПРЕДПУБЛИКАЦИОННЫЙ АНАЛИЗ <span class="eyebrow-line"></span></div><h1>Студия черновика<span class="heading-period">.</span></h1><p class="subheading">Сверьте идею с голосом канала и доступными сигналами аудитории.</p></div><span class="prototype-chip"><span class="tiny-dot amber-dot"></span>Эвристическая модель · 0.1</span></div>
+          <div class="studio-layout">
+            <section class="panel composer-panel">
+              <div class="panel-heading"><div><div class="eyebrow">НОВАЯ ПУБЛИКАЦИЯ</div><h2>Расскажите о задумке</h2></div><span class="step-number">01 <i>/ 02</i></span></div>
+              <form id="draft-form">
+                <label class="field-label" for="draft-topic">Тема или рабочий заголовок <span class="optional">необязательно</span></label>
+                <input class="text-input" id="draft-topic" name="topic" maxlength="180" placeholder="Например: запуск новой рубрики">
+                <div class="label-row"><label class="field-label" for="draft-text">Текст публикации</label><span class="field-hint" id="draft-count">0 символов</span></div>
+                <textarea class="text-area" id="draft-text" name="text" rows="9" maxlength="12000" placeholder="Вставьте черновик или опишите идею. Добавьте контекст, важные факты и тон, который хотите сохранить…" required></textarea>
+                <div class="field-helper">Черновик не публикуется. Разбор выполняется на локальных данных.</div>
+                <div class="upload-label-row"><label class="field-label">Визуал публикации <span class="optional">по желанию</span></label><span class="field-hint">PNG · JPG · WEBP</span></div>
+                <label class="image-drop" id="image-drop" for="draft-image">
+                  <input id="draft-image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                  <span class="upload-glyph">↥</span><span class="upload-copy"><strong>Перетащите изображение или <em>выберите файл</em></strong><small>До 12 МБ · останется на этом устройстве</small></span>
+                  <img id="image-preview" class="draft-image-preview hidden" alt="Предпросмотр загруженного изображения">
+                  <button type="button" class="remove-image hidden" id="remove-image" aria-label="Удалить изображение">×</button>
+                </label>
+                <label class="field-label description-label" for="image-description">Что изображено? <span class="optional">ваше описание помогает сверить смысл</span></label>
+                <input class="text-input" id="image-description" name="media_description" maxlength="500" placeholder="Коротко опишите главный объект или идею визуала">
+                <div class="visual-disclaimer"><span>ⓘ</span><span>Без подключенной vision-модели прототип анализирует цвета и композицию, но не распознает объекты в изображении.</span></div>
+                <div class="form-bottom"><span class="privacy-note"><span class="lock-icon">▣</span> Данные остаются локально</span><button class="button button-primary analyze-button" id="analyze-button" type="submit"><span class="button-spark">✳</span> Разобрать черновик <span class="button-arrow">→</span></button></div>
+              </form>
+            </section>
+            <section class="results-column" id="results-column">
+              <div id="results-empty" class="panel results-empty"><div class="results-empty-graphic"><div class="result-orbit"></div><span>✳</span><i>01</i><b>02</b></div><div class="eyebrow">ВАШ РЕДАКТОРСКИЙ БРИФ</div><h2>Разбор появится здесь</h2><p>Проверьте текст, при желании добавьте визуал и запустите анализ. Рекомендации и прогноз показываются отдельно.</p><div class="result-capabilities"><span><i>✓</i> Похожие публикации</span><span><i>✓</i> Редакторские подсказки</span><span><i>✓</i> Эмпирический прогноз</span></div></div>
+              <div id="results-content" class="hidden"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-library" data-view-panel="library">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">КОНТЕКСТ И ДАННЫЕ <span class="eyebrow-line"></span></div><h1>История постов<span class="heading-period">.</span></h1><p class="subheading">Импортируйте разрешенные данные, проверьте полноту и используйте их для поиска похожих публикаций.</p></div><a class="button button-secondary export-button" id="export-button" href="#">Экспорт JSON <span>↓</span></a></div>
+          <div class="library-grid">
+            <section class="panel import-panel"><div class="panel-heading"><div><div class="eyebrow">ИМПОРТ ИСТОРИИ</div><h2>Добавьте публикации</h2></div><span class="step-number">01 <i>/ 02</i></span></div><p class="panel-copy">История должна поступать из источника, на который у вас есть разрешение. Импортируйте подготовленный CSV или JSON.</p>
+              <form id="import-form"><label class="import-drop" id="import-drop" for="history-file"><input id="history-file" type="file" accept=".csv,.json,.zip,text/csv,application/json,application/zip" hidden><span class="file-icon">↥</span><span><strong id="import-file-label">Выберите файл или перетащите сюда</strong><small>CSV, JSON или ZIP с медиа · максимум 16 МБ</small></span><span class="browse-link">Обзор</span></label><div class="format-hint"><span>CSV</span> post_id, text, published_at, views, metrics_at, observation_window_hours <a href="#import-format" id="format-toggle">пример формата</a></div><button class="button button-primary full-button" id="import-button" type="submit">Импортировать историю <span>→</span></button></form>
+              <div class="import-permission"><span class="permission-check">✓</span><span>Загружайте только данные, доступ к которым разрешен владельцем и правилами источника.</span></div>
+            </section>
+            <aside class="panel data-quality-panel"><div class="panel-heading"><div><div class="eyebrow">КАЧЕСТВО ДАННЫХ</div><h2>Сводка импорта</h2></div><span class="quality-status" id="quality-status">ожидает</span></div><div id="import-report" class="quality-empty"><div class="quality-empty-icon">◌</div><strong>Пока нет нового импорта</strong><span>После загрузки покажем заполненность полей и пропуски метрик.</span></div><div id="quality-details" class="hidden"></div></aside>
+          </div>
+          <div class="section-heading library-heading"><div><div class="eyebrow">ДАННЫЕ КАНАЛА</div><h2>Публикации <span class="count-chip" id="library-count">0</span></h2></div><div class="table-tools"><button id="process-images-button" class="button button-secondary process-images-button hidden" type="button">Подготовить визуальные признаки</button><input id="post-search" class="search-input" placeholder="⌕  Поиск по публикациям" aria-label="Поиск по публикациям"><span class="table-period" id="table-period">Все импортированные записи</span></div></div>
+          <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>ПУБЛИКАЦИЯ</th><th>ДАТА</th><th>ОХВАТ</th><th>ОКНО</th><th>РЕАКЦИИ</th><th>ТЕМА</th></tr></thead><tbody id="posts-table"><tr><td colspan="6" class="table-empty">История канала пока не загружена.</td></tr></tbody></table></div><div class="table-footer"><span id="table-footnote">Метрики с разными окнами не используются в одном прогнозе.</span><span id="table-pagination">—</span></div></div>
+        </section>
+
+        <section class="view" id="view-settings" data-view-panel="settings">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ <span class="eyebrow-line"></span></div><h1>Профиль канала<span class="heading-period">.</span></h1><p class="subheading">Задайте контекст, который нужен для сравнений и холодного старта.</p></div><span class="local-save-label"><span class="local-dot"></span>Сохраняется локально</span></div>
+          <div class="settings-layout">
+            <section class="panel settings-panel"><div class="panel-heading"><div><div class="eyebrow">ОСНОВНАЯ ИНФОРМАЦИЯ</div><h2>Настройки канала</h2></div><span class="settings-icon">⚙</span></div><form id="settings-form"><div class="settings-fields"><div class="field-group"><label class="field-label" for="settings-name">Название канала</label><input id="settings-name" class="text-input" required maxlength="100"></div><div class="field-group"><label class="field-label" for="settings-id">Локальный идентификатор</label><input id="settings-id" class="text-input mono-input" disabled><span class="field-hint">Используется для связи с импортированными записями</span></div><div class="field-group"><label class="field-label" for="settings-audience">Размер аудитории <span class="optional">если известен</span></label><div class="input-suffix"><input id="settings-audience" class="text-input" type="number" min="1" placeholder="Например, 12500"><span>подписчиков</span></div><span class="field-hint">Нужен для межканального прогноза при холодном старте.</span></div><div class="field-group"><label class="field-label" for="settings-window">Окно измерения метрик</label><div class="input-suffix"><input id="settings-window" class="text-input" type="number" min="0.1" step="0.1" placeholder="Например, 24"><span>часов после публикации</span></div><span class="field-hint">Сравниваются только записи с таким же observation_window_hours.</span></div><div class="field-group field-span"><label class="field-label" for="settings-style">Предпочтения редакции <span class="optional">по желанию</span></label><textarea id="settings-style" class="text-area short-area" rows="4" maxlength="1000" placeholder="Например: спокойный экспертный тон, короткие абзацы, без кликбейта"></textarea><span class="field-hint">Это контекст для подсказок, а не автоматическое правило публикации.</span></div></div><div class="settings-actions"><span class="settings-feedback" id="settings-feedback"></span><button class="button button-primary" type="submit">Сохранить профиль <span>→</span></button></div></form></section>
+            <aside class="settings-aside"><article class="panel model-panel"><div class="eyebrow">ТЕКУЩИЕ ВОЗМОЖНОСТИ</div><h2>Локальная аналитика</h2><ul class="feature-list"><li><span class="feature-check">✓</span><span><strong>Поиск похожих текстов</strong><small>Лексическое TF-IDF сходство</small></span></li><li><span class="feature-check">✓</span><span><strong>Оценка охвата</strong><small>Исторические метрики с тем же окном</small></span></li><li><span class="feature-check">✓</span><span><strong>Визуальные признаки</strong><small>Цветовая гистограмма и геометрия</small></span></li><li><span class="feature-pending">○</span><span><strong>Смысловой анализ изображения</strong><small>Vision-модель не подключена</small></span></li><li><span class="feature-pending">○</span><span><strong>LLM-рекомендации</strong><small>Используются объяснимые эвристики</small></span></li></ul></article><article class="notice-card"><span class="notice-icon">ⓘ</span><div><strong>Прогноз не гарантирует результат</strong><p>При недостатке данных система покажет ограничение, а не будет выдавать точную оценку без оснований.</p></div></article><article class="panel privacy-panel"><div class="eyebrow">ВАШИ ДАННЫЕ</div><h3>Локальная база</h3><p>Посты, черновики и медиа сохраняются только на этом устройстве. Сервер слушает localhost и не обращается к внешним API.</p><button class="subtle-link" id="settings-export">Скачать данные канала <span>↓</span></button></article></aside>
+          </div>
+        </section>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <footer class="app-footer"><span>ChannelPilot · локальный исследовательский прототип</span><span>Прогноз относительный, редакторское решение за вами</span></footer>
+    </main>
+  </div>
+
+  <dialog id="channel-dialog" class="channel-dialog"><form id="channel-form" method="dialog"><div class="dialog-top"><div><div class="eyebrow">НОВЫЙ РАБОЧИЙ ПРОФИЛЬ</div><h2>Добавить канал</h2></div><button class="icon-button close-dialog" type="button" aria-label="Закрыть">×</button></div><p>Профиль понадобится для хранения истории и персональных ориентиров.</p><label class="field-label" for="new-channel-name">Название канала</label><input id="new-channel-name" name="name" class="text-input" required maxlength="100" placeholder="Например, Городские заметки"><label class="field-label dialog-label" for="new-channel-audience">Аудитория <span class="optional">необязательно</span></label><input id="new-channel-audience" name="audience_size" class="text-input" type="number" min="1" placeholder="Размер аудитории"><div class="dialog-actions"><button class="button button-secondary close-dialog" type="button">Отмена</button><button class="button button-primary" type="submit">Создать канал <span>→</span></button></div></form></dialog>
+
+  <dialog id="help-dialog" class="channel-dialog help-dialog"><form method="dialog"><div class="dialog-top"><div><div class="eyebrow">О ПРОТОТИПЕ</div><h2>Как читать результат</h2></div><button class="icon-button close-dialog" type="button" aria-label="Закрыть">×</button></div><ul class="help-list"><li>Рекомендации основаны на простых локальных эвристиках, а не на подключенной LLM.</li><li>Похожесть текста вычисляется лексически; изображение сравнивается по цветовой гистограмме.</li><li>Прогноз использует только метрики с тем же окном наблюдения и показывает базовый уровень.</li><li>Межканальная оценка нормируется на размер аудитории и помечается как ориентир, а не личная история.</li><li>Не загружайте данные, доступ к которым у вас отсутствует.</li></ul><div class="dialog-actions"><button class="button button-primary close-dialog" type="button">Понятно</button></div></form></dialog>
+
+  <dialog id="format-dialog" class="channel-dialog format-dialog"><form method="dialog"><div class="dialog-top"><div><div class="eyebrow">ФОРМАТ ФАЙЛА</div><h2>Поля истории публикаций</h2></div><button class="icon-button close-dialog" type="button" aria-label="Закрыть">×</button></div><p>CSV должен содержать заголовки. JSON может быть массивом объектов или объектом с полем <code>posts</code>. ZIP должен содержать один такой файл и изображения, если нужны превью.</p><pre>post_id,channel_id,channel_name,text,topic,published_at,views,reactions,comments,forwards,metrics_at,observation_window_hours,media_name,media_description</pre><p class="format-note">Для ZIP укажите в media_name путь к изображению внутри архива. Просмотры сравниваются только при совпадении observation_window_hours. Поля без данных можно оставить пустыми. Дополнительно поддерживаются media_type и image_features.</p><div class="dialog-actions"><button class="button button-primary close-dialog" type="button">Понятно</button></div></form></dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
