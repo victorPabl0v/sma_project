@@ -103,6 +103,7 @@ def _detect_image(data: bytes) -> tuple[str, str, int | None, int | None] | None
 
 class ChannelPilotHandler(BaseHTTPRequestHandler):
     server_version = "ChannelPilot/0.1"
+    demo_profiles: dict[str, Any] = {}
 
     def log_message(self, fmt: str, *args: Any) -> None:
         print(f"[{self.log_date_time_string()}] {fmt % args}")
@@ -144,6 +145,14 @@ class ChannelPilotHandler(BaseHTTPRequestHandler):
             return self._static("app.js", "text/javascript; charset=utf-8")
         if path == "/styles.css":
             return self._static("styles.css", "text/css; charset=utf-8")
+        asset_types = {
+            "/assets/manrope-latin.woff2": "font/woff2",
+            "/assets/manrope-cyrillic.woff2": "font/woff2",
+            "/assets/icons.svg": "image/svg+xml",
+            "/assets/favicon.svg": "image/svg+xml",
+        }
+        if path in asset_types:
+            return self._static(path.lstrip("/"), asset_types[path])
         if path.startswith("/media/"):
             name = Path(path.removeprefix("/media/")).name
             if not name or name.startswith("."):
@@ -156,7 +165,11 @@ class ChannelPilotHandler(BaseHTTPRequestHandler):
         if path == "/api/health":
             return self._json(200, {"ok": True, "version": "0.1.0", "storage": "local"})
         if path == "/api/channels":
-            return self._json(200, {"channels": storage.get_channels()})
+            channels = storage.get_channels()
+            for channel in channels:
+                if channel["id"] in self.demo_profiles:
+                    channel["demo"] = self.demo_profiles[channel["id"]]
+            return self._json(200, {"channels": channels})
         if path == "/api/posts":
             channel_id = query.get("channel_id", [""])[0]
             posts = storage.get_posts(channel_id or None)
@@ -325,8 +338,9 @@ class ChannelPilotHandler(BaseHTTPRequestHandler):
         return self._json(200, {"saved": True})
 
 
-def serve(host: str = "127.0.0.1", port: int = 8765) -> None:
+def serve(host: str = "127.0.0.1", port: int = 8765, *, demo_profiles: dict[str, Any] | None = None) -> None:
     storage.init_store()
+    ChannelPilotHandler.demo_profiles = demo_profiles or {}
     httpd = ThreadingHTTPServer((host, port), ChannelPilotHandler)
     httpd.daemon_threads = True
     print(f"ChannelPilot работает локально: http://{host}:{port}")
